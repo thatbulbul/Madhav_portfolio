@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madhav Vij | Senior Social Media Marketer</title>
+    <meta name="description"
+        content="Senior Social Media Marketer specializing in viral content creation, performance marketing, and brand growth strategies.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #00d4aa;
+            --secondary-color: #1a1a1a;
+            --accent-color: #ff6b35;
+            --text-light: #ffffff;
+            --text-muted: #b0b0b0;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1e1e1e;
+            /* Custom colors for the new hero section */
+            --hero-bg-start: #444444;
+            /* Dark purple from image */
+            --hero-bg-end: #000000;
+            /* Slightly lighter dark purple from image */
+            --hero-purple-accent: #bebebe;
+            /* Purple-400 equivalent for accents */
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .video-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.7);
+            z-index: 1;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: var(--hero-purple-accent);
+            /* Changed to match new hero accent */
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Navbar Styles */
+        .navbar-custom {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 3rem 0;
+            /* Added padding for smaller screens */
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Typing Animation */
+        .typing-text {
+            border-right: 2px solid var(--hero-purple-accent);
+            /* Changed to new accent color */
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                border-color: var(--hero-purple-accent);
+            }
+
+            /* Changed to new accent color */
+            51%,
+            100% {
+                border-color: transparent;
+            }
+        }
+
+        /* Custom styles for the new hero section */
+        .hero-image-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-text {
+            position: absolute;
+            top: -2.5rem;
+            /* Adjust as needed */
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-size: 1.125rem;
+            /* text-lg */
+            font-weight: 500;
+            /* font-medium */
+            color: #fff;
+            white-space: nowrap;
+            /* Prevent text wrapping */
+        }
+
+        .hero-image-text .accent-text {
+            color: var(--hero-purple-accent);
+        }
+
+        .hero-image-arrow {
+            position: absolute;
+            right: -2.5rem;
+            /* Adjust as needed */
+            top: 50%;
+            transform: translateY(-50%) rotate(12deg);
+            /* rotate-12 */
+            width: 4rem;
+            /* w-16 */
+            height: 4rem;
+            /* h-16 */
+            color: #fff;
+        }
+
+        @media (min-width: 992px) {
+
+            /* lg breakpoint */
+            .hero-image-text {
+                left: auto;
+                right: 100%;
+                top: 25%;
+                /* top-1/4 */
+                transform: translateX(0) translateY(0);
+                text-align: right;
+            }
+
+            .hero-image-arrow {
+                right: 0;
+                transform: translateY(-50%) rotate(0deg);
+                /* rotate-0 */
+            }
+        }
+
+        .hero-main-heading {
+            font-size: 1rem;
+            /* text-5xl */
+            font-weight: 200;
+            /* font-extrabold */
+            line-height: 1.15;
+            /* leading-tight */
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+
+            /* md breakpoint */
+            .hero-main-heading {
+                font-size: 3.75rem;
+                /* text-6xl */
+            }
+        }
+
+        @media (min-width: 992px) {
+
+            /* lg breakpoint */
+            .hero-main-heading {
+                font-size: 4.5rem;
+                /* text-7xl */
+            }
+        }
+
+        .hero-heading-accent {
+            position: relative;
+            display: inline-block;
+            color: var(--hero-purple-accent);
+        }
+
+        .hero-heading-accent::after {
+            content: '';
+            position: absolute;
+            top: -0.5rem;
+            /* -inset-2 */
+            left: -0.5rem;
+            /* -inset-2 */
+            right: -0.5rem;
+            /* -inset-2 */
+            bottom: -0.5rem;
+            /* -inset-2 */
+            border-radius: 9999px;
+            /* rounded-full */
+            border: 2px solid var(--hero-purple-accent);
+        }
+
+        .hero-subtext {
+            font-size: 1.125rem;
+            /* text-lg */
+            color: #d1d5db;
+            /* gray-300 */
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+
+            /* md breakpoint */
+            .hero-subtext {
+                font-size: 1.25rem;
+                /* text-xl */
+            }
+        }
+
+        .hero-quote {
+            font-size: 1.125rem;
+            /* text-lg */
+            font-style: italic;
+            color: #e5e7eb;
+            /* gray-200 */
+        }
+
+        @media (min-width: 768px) {
+
+            /* md breakpoint */
+            .hero-quote {
+                font-size: 1.25rem;
+                /* text-xl */
+            }
+        }
+
+
+        /* Creative Card Deck */
+        .creative-deck {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            scroll-behavior: smooth;
+            /* Remove the animation: autoScroll 20s linear infinite; */
+        }
+
+        /* Remove the hover pause state */
+        /* .creative-deck:hover {
+            animation-play-state: paused;
+        } */
+
+        .creative-deck::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .creative-deck::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .creative-deck::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .creative-card {
+            min-width: 300px;
+            height: 400px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            animation: cardFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .creative-card:hover {
+            transform: scale(1.05) rotate(2deg) translateY(-20px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(0, 212, 170, 0.3);
+            animation-play-state: paused;
+        }
+
+        .creative-card img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .creative-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1rem;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Experience Timeline */
+        .experience-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 45%;
+            position: relative;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 212, 170, 0.2);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            border: 4px solid var(--dark-bg);
+            z-index: 2;
+        }
+
+        /* Reels Gallery */
+        .reels-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 0;
+        }
+
+        .reel-item {
+            position: relative;
+            aspect-ratio: 9/16;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+        }
+
+        .reel-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        .reel-item:hover .reel-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 1rem;
+            color: white;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .reel-description {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .reel-views {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            background: var(--secondary-color);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 50px rgba(0, 212, 170, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 80px rgba(0, 212, 170, 0.5);
+        }
+
+        .profile-name {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 1rem;
+        }
+
+        /* Section Styles */
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Services Grid */
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 30px rgba(0, 212, 170, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Stats */
+        .stats-section {
+            background: var(--secondary-color);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            color: var(--text-light);
+            border-radius: 10px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: 0 0 0 0.2rem rgba(0, 212, 170, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 212, 170, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-color);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            .stat-number {
+                font-size: 2rem !important;
+            }
+
+            .recommendation-card {
+                min-width: 300px !important;
+            }
+
+            html,
+            body {
+                width: 100vw;
+                overflow-x: hidden;
+                margin: 0;
+                padding: 0;
+            }
+
+            .hero-section {
+                height: 35vh;
+                min-height: 35vh;
+                margin-top: -1rem;
+                width: 100vw;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero-section video {
+                width: 130vw !important;
+                height: 30vh !important;
+                object-fit: cover;
+                position: absolute;
+                left: -12.5vw !important;
+                top: 0;
+                margin: 0;
+                padding: 0;
+                transform: scaleX(0.8);
+                transform-origin: center;
+            }
+
+            .container {
+                width: 100vw;
+                max-width: 100vw;
+                padding-left: 1rem;
+                padding-right: 1rem;
+                margin: 0;
+            }
+
+            .section-padding {
+                padding: 2rem 0;
+                margin-top: -1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .creative-card {
+                min-width: 250px;
+                height: 350px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline-content {
+                width: 90%;
+                margin: 0 auto !important;
+                text-align: center !important;
+            }
+
+            .timeline-line {
+                left: 2rem;
+            }
+
+            .timeline-dot {
+                left: 2rem;
+            }
+
+            .profile-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .profile-name {
+                font-size: 2rem;
+            }
+
+            .navbar-custom {
+                width: 100vw;
+                padding: 0;
+            }
+
+            .navbar-custom .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                width: 100%;
+            }
+
+            .row {
+                margin: 0;
+                width: 100%;
+            }
+
+            [class*="col-"] {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            section {
+                width: 100vw;
+                margin: 0;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            background: var(--card-bg);
+            border: none;
+            border-radius: 15px;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-title {
+            color: var(--text-light);
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        /* Recommendations Section */
+        .recommendations-container {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .recommendations-track {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .recommendation-card {
+            min-width: 350px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .recommendation-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 212, 170, 0.2);
+        }
+
+        .recommendation-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid var(--primary-color);
+        }
+
+        .recommendation-card h4 {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .recommendation-card .title {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .recommendation-card .feedback {
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Thoughts Section */
+        .thought-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 300px;
+        }
+
+        .thought-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        .thought-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .thought-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .thought-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(#00000014, rgb(0 0 0));
+            padding: 2rem;
+            color: white;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .thought-card:hover .thought-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .thought-overlay h5 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+            box-shadow: #000000;
+        }
+
+        .thought-overlay p {
+            font-size: 0.9rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Modal Content Styling */
+        .thought-content {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .thought-content .lead {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .thought-content .highlight {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        .thought-content .quote {
+            font-style: italic;
+            color: var(--accent-color);
+            font-weight: 500;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 1rem;
+            margin: 1rem 0;
+        }
+
+        .thought-content .result {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .thought-content .conclusion {
+            background: rgba(0, 212, 170, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .thought-content .examples {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .thought-content .warning {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .thought-content .emphasis {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .brand-points {
+            background: rgba(0, 212, 170, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .brand-points li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* 3D Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            perspective: 500px;
+            padding: 2rem 0;
+        }
+
+        .card {
+            width: 200px;
+            height: 150px;
+            background: var(--card-bg);
+            border: 2px solid #555555;
+            border-radius: 15px;
+            position: relative;
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform .5s;
+            margin: 0 auto;
+        }
+
+        .card:hover {
+            transform: translateZ(10px) rotateX(20deg) rotateY(20deg);
+            border-color: var(--primary-color);
+        }
+
+        .card_title {
+            color: var(--text-light);
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: transform .5s, color .5s;
+            font: 600 0.9rem 'Inter', sans-serif;
+            text-align: center;
+            text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+        }
+
+        .card_icon {
+            color: var(--text-light);
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform .5s, color .5s;
+            font-size: 2.5rem;
+        }
+
+        .card:hover .card_title {
+            transform: translateX(-50%) translateZ(50px);
+            color: var(--primary-color);
+        }
+
+        .card:hover .card_icon {
+            transform: translate(-50%, -50%) translateZ(50px);
+            color: var(--primary-color);
+        }
+
+        /* Mobile view: 2 cards per row */
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+                padding: 1rem 0;
+            }
+
+            .card {
+                width: 100%;
+                height: 120px;
+                margin: 0;
+            }
+
+            .card_title {
+                font-size: 0.75rem;
+                bottom: 8px;
+            }
+
+            .card_icon {
+                font-size: 2rem;
+                top: 35%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Madhav Vij</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#work">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#creatives">Creatives </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reels">Reels</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#Recommendations">Recommendations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#thoughts">Thoughts</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section mt-4">
+        <!-- Animated Background -->
+        <div class="floating-elements">
+            <div class="floating-element" style="width: 20px; height: 20px; top: 10%; left: 10%; animation-delay: 0s;">
+            </div>
+            <div class="floating-element" style="width: 15px; height: 15px; top: 20%; left: 80%; animation-delay: 1s;">
+            </div>
+            <div class="floating-element" style="width: 25px; height: 25px; top: 60%; left: 20%; animation-delay: 2s;">
+            </div>
+            <div class="floating-element" style="width: 18px; height: 18px; top: 80%; left: 70%; animation-delay: 3s;">
+            </div>
+            <div class="floating-element" style="width: 22px; height: 22px; top: 30%; left: 60%; animation-delay: 4s;">
+            </div>
+        </div>
+
+        <video src="images/Marketing.mp4" autoplay muted loop class="mt-3"
+            style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: -1;"></video>
+    </section>
+
+    <!-- Profile Section -->
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-12">
+                    <div class="fade-in">
+                        <h2 class="section-title text-center">
+                            <span id="aboutTitle" class="typing-text"></span>
+                        </h2>
+                        <p class="lead">I’ve worked across startups, agencies, and corporate ecosystems, helping brands
+                            in real estate, ed-tech, FMCG, clothing, fintech, home décor, jewellery, and US-based
+                            markets grow beyond visibility into measurable impact. I understand the value of good
+                            marketing — content that builds perception, storytelling that creates pull, social media
+                            that nurtures community, and performance marketing that speaks in ROI, not vanity metrics.
+                            Having successfully scaled organic reach from thousands to millions and generated 75,000+
+                            leads while managing over ₹2.5 crore in budgets across brands, I turn psychology,
+                            creativity, and data into campaigns that actually convert.</p>
+
+                    </div>
+                </div>
+                <!-- <div class="col-lg-6">
+                    <div class="text-center fade-in">
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <h4 class="text-primary text-start">Skills</h4>
+                                <ul class="list-unstyled text-start">
+                                    <li><i class="bi bi-check-circle text-primary me-2"></i>Meta Ads</li>
+                                    <li><i class="bi bi-check-circle text-primary me-2"></i>Google Ads</li>
+                                    <li><i class="bi bi-check-circle text-primary me-2"></i>Content Strategy</li>
+                                    <li><i class="bi bi-check-circle text-primary me-2"></i>Creative Design</li>
+                                </ul>
+                            </div>
+                            <div class="col-6">
+                                <h4 class="text-primary text-start">Tools</h4>
+                                <ul class="list-unstyled text-start">
+                                    <li><i class="bi bi-check-circle text-primary me-2"></i>Canva</li>
+                                    <li><i class="bi bi-check-circle text-primary me-2"></i>CapCut</li>
+                                    <li><i class="bi bi-check-circle text-primary me-2"></i>VN Editor</li>
+                                    <li><i class="bi bi-check-circle text-primary me-2"></i>Analytics</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Stats Section -->
+    <section class="stats-section section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="stat-item fade-in">
+                        <span class="stat-number" data-count="30000">0</span>
+                        <div class="stat-label">Qualified Leads Generated</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item fade-in">
+                        <span class="stat-number" data-count="35">0</span>
+                        <div class="stat-label">Million+ Reel Views</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item fade-in">
+                        <span class="stat-number" data-count="30">0</span>
+                        <div class="stat-label">Lakh+ Ad Spend Managed</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item fade-in">
+                        <span class="stat-number" data-count="5">0</span>
+                        <div class="stat-label">Brands Scaled</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline Section -->
+    <section id="experience" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">
+                <span id="experienceTitle" class="typing-text"></span>
+            </h2>
+            <div class="experience-timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content slide-in-left">
+                        <h3 class="text-primary">Sr. Digital Marketing Executive</h3>
+                        <h4>BOP Realty</h4>
+                        <p class="text-muted">Oct 2024 - Present</p>
+                        <p>Revived dead social media channels.<br>
+                            Worked for premium real estate builders (Gaurs, Bhutani, Elan, Godrej, etc.)<br>Creative
+                            strategy, ads management, reel growth
+                        </p>
+                        <div class="mt-3">
+                            <span class="badge bg-success me-2">300% Growth</span>
+                            <span class="badge bg-info me-2">₹10L Budget</span>
+                            <span class="badge bg-warning">1.5K+ Leads</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content slide-in-right">
+                        <h3 class="text-primary">Digital Marketing Executive</h3>
+                        <h4>Counsel India</h4>
+                        <p class="text-muted">Feb 2024 - Oct 2024</p>
+                        <p>Scaled reels from 1K to 35M+ views<br>
+                            Built organic funnels using workshops & community<br>
+                            Landing page designing, webinar funnels, ad creatives</p>
+                        <div class="mt-3">
+                            <span class="badge bg-success me-2">35M+ Views</span>
+                            <span class="badge bg-primary me-2">8K+ Organic Leads</span>
+                            <span class="badge bg-warning">₹0 Budget</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content slide-in-left">
+                        <h3 class="text-primary">Marketing Consultant</h3>
+                        <h4>Upskillab</h4>
+                        <p class="text-muted">May 2024 - Present</p>
+                        <p>Built the brand presence & creatives<br>
+                            Ad setup, management, and optimisation<br>
+                            Landing page visuals, brochures & brand identity</p>
+                        <div class="mt-3">
+                            <span class="badge bg-success me-2">1K+ Followers</span>
+                            <span class="badge bg-primary me-2">2K+ Leads</span>
+                            <span class="badge bg-warning">2Lakh Spent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content slide-in-right">
+                        <h3 class="text-primary">Content Creator & Strategist</h3>
+                        <h4>Social Banana</h4>
+                        <p class="text-muted">May 2024 - Present</p>
+                        <p>Personal project creating viral reels with 500K+ views using creative storytelling. Designed,
+                            scripted, and edited using Canva, VN, and CapCut. Built a relatable and fun brand from
+                            scratch.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-success me-2">500K+ Views</span>
+                            <span class="badge bg-primary me-2">15% Engagement</span>
+                            <span class="badge bg-warning">1K+ Followers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content slide-in-left">
+                        <h3 class="text-primary">Marketing Consultant</h3>
+                        <h4>We Avec U</h4>
+                        <p class="text-muted">2024</p>
+                        <p>Handled mental-health program campaigns<br>
+                            Lead funnels for webinars, events, programs<br>
+                            Tracking, optimisation & CRM follow-ups</p>
+                        <div class="mt-3">
+                            <span class="badge bg-success me-2">1K+ Leads</span>
+                            <span class="badge bg-primary me-2">15% Conversion</span>
+                            <span class="badge bg-info">110%+ Growth</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content slide-in-right">
+                        <h3 class="text-primary">Marketing Consultant</h3>
+                        <h4> Amplify Marketing</h4>
+                        <p>Lead generation & social media management<br>
+                            Funnel planning, ads execution, reporting & optimisation<br>
+                            Worked with brands like:<br>
+                            ✔ Dhirubhai Ambani University<br>
+                            ✔ Stockify<br>
+                            ✔ Apara<br>
+                            ✔ Sindhi Dry Fruits</p>
+                        <div class="mt-3">
+                            <span class="badge bg-info me-2">₹7L Budget</span>
+                            <span class="badge bg-warning">2.5K+ Monthly Leads</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Creatives Section -->
+    <section id="creatives" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">
+                <span id="creativesTitle" class="typing-text"></span>
+            </h2>
+            <p class="text-center text-light mb-5 fade-in">Featured creative work that drives engagement and conversions
+            </p>
+
+            <div class="creative-deck-container fade-in">
+                <div class="creative-deck" id="creativeDeck">
+                    <div class="creative-card">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/crea8.jpg-2phhOMc3wCLhyYO9OtganUETS5QHed.jpeg"
+                            alt="Counselling Skills Campaign">
+                        <div class="card-content">
+                            <div class="card-title">Expert Skills Campaign</div>
+                            <div class="card-subtitle">Counsel India</div>
+                        </div>
+                    </div>
+                    <div class="creative-card">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/crea3.jpg-Zd3Tz2DYXpoEyBMqigNTW3GRvH6WIx.jpeg"
+                            alt="Mental Health Awareness">
+                        <div class="card-content">
+                            <div class="card-title">Mental Health Awareness</div>
+                            <div class="card-subtitle">We Avec U</div>
+                        </div>
+                    </div>
+                    <div class="creative-card">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/crea7.jpg-TPAKmwbSmqF3s1gfJqyfQpLI9jUb1u.jpeg"
+                            alt="Christmas Real Estate">
+                        <div class="card-content">
+                            <div class="card-title">Holiday Campaign</div>
+                            <div class="card-subtitle">BOP Realty</div>
+                        </div>
+                    </div>
+                    <div class="creative-card">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/crea11-40VGVS1r1deTaoalpT4DNUjdqt3QTw.jpeg"
+                            alt="Counselor Certification">
+                        <div class="card-content">
+                            <div class="card-title">Certification Program</div>
+                            <div class="card-subtitle">Medhavi University</div>
+                        </div>
+                    </div>
+                    <div class="creative-card">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/crea1-lQFho22FrQNup4hJv6aLOdfcDerUBO.png"
+                            alt="Upskillab Campaign">
+                        <div class="card-content">
+                            <div class="card-title">Career Growth Campaign</div>
+                            <div class="card-subtitle">Upskillab</div>
+                        </div>
+                    </div>
+                    <div class="creative-card">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/crea4.jpg-MrCmbX5cNdZkabNO7YxlFA9znxh5lj.jpeg"
+                            alt="Psychology Tree">
+                        <div class="card-content">
+                            <div class="card-title">Psychology Infographic</div>
+                            <div class="card-subtitle">Counsel India</div>
+                        </div>
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="creative-card">
+                        <img src="images/crea20.jpeg" alt="Counselling Skills Campaign">
+                        <div class="card-content">
+                            <div class="card-title">Real Estate</div>
+                            <div class="card-subtitle">BOP Realty</div>
+                        </div>
+                    </div>
+                    <div class="creative-card">
+                        <img src="images/crea10.png" alt="Mental Health Awareness">
+                        <div class="card-content">
+                            <div class="card-title">IIT</div>
+                            <div class="card-subtitle">IIT Patna</div>
+                        </div>
+                    </div>
+                    <div class="creative-card">
+                        <img src="images/crea5.jpg" alt="Mental Health Awareness">
+                        <div class="card-content">
+                            <div class="card-title">Councel India</div>
+                            <div class="card-subtitle">Councel India</div>
+                        </div>
+                    </div>
+                    <div class="creative-card">
+                        <img src="images/crea12.jpeg" alt="Mental Health Awareness">
+                        <div class="card-content">
+                            <div class="card-title">UpSkill</div>
+                            <div class="card-subtitle">UpSkill</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Reels Gallery Section -->
+    <section id="reels" class="section-padding" style="background: var(--secondary-color);">
+        <div class="container">
+            <h2 class="section-title fade-in">
+                <span id="reelsTitle" class="typing-text"></span>
+            </h2>
+            <p class="text-center text-light mb-5 fade-in">Interactive gallery of viral content that drove real
+                engagement</p>
+
+            <div class="reels-gallery">
+                <div class="reel-item fade-in" data-bs-toggle="modal" data-bs-target="#reelModal" data-reel="reel1">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/reel1-oVTMsRpbPn04L0ypbt8o9llbTkP707.jpeg"
+                        alt="Mental Health Reel">
+                    <div class="reel-views">
+                        <i class="bi bi-eye"></i>
+                        4.1M
+                    </div>
+                    <div class="reel-overlay">
+                        <div class="reel-description">Going back to my best friend after every minor mental health
+                            inconvenience</div>
+                    </div>
+                </div>
+
+                <div class="reel-item fade-in" data-bs-toggle="modal" data-bs-target="#reelModal" data-reel="reel2">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/reel2-fYdMvy8LIisHCNfHsZ9olPbfVhhMcA.jpeg"
+                        alt="Emotional Expression Reel">
+                    <div class="reel-views">
+                        <i class="bi bi-eye"></i>
+                        30.4M
+                    </div>
+                    <div class="reel-overlay">
+                        <div class="reel-description">How it feels when you express your emotions in front of an
+                            emotionally unavailable person</div>
+                    </div>
+                </div>
+
+                <div class="reel-item fade-in" data-bs-toggle="modal" data-bs-target="#reelModal" data-reel="reel3">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/reel3-fDpR6rqD7oGoAcko4vh04SQZ4Jfgt4.jpeg"
+                        alt="Investment Reel">
+                    <div class="reel-views">
+                        <i class="bi bi-eye"></i>
+                        223K
+                    </div>
+                    <div class="reel-overlay">
+                        <div class="reel-description">Starting prices for investment? Own your restaurant space with
+                            assured return of 12%</div>
+                    </div>
+                </div>
+
+                <div class="reel-item fade-in" data-bs-toggle="modal" data-bs-target="#reelModal" data-reel="reel4">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/reel4-kJbtQGxDsamPWvRG16o3DV2XwOveCK.jpeg"
+                        alt="Turtle Race Reel">
+                    <div class="reel-views">
+                        <i class="bi bi-eye"></i>
+                        428K
+                    </div>
+                    <div class="reel-overlay">
+                        <div class="reel-description">This is how the Turtle won the race according to Mercedes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Tools Section -->
+    <section id="tools" class="section-padding" style="background: var(--secondary-color);">
+        <div class="container">
+            <h2 class="section-title fade-in">
+                <span id="toolsTitle" class="typing-text"></span>
+            </h2>
+            <div class="cards fade-in">
+                <figure class="card">
+                    <i class="bi bi-meta card_icon"></i>
+                    <figcaption class="card_title">Meta Business Suite</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-bullseye card_icon"></i>
+                    <figcaption class="card_title">Meta Ads Manager</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-graph-up card_icon"></i>
+                    <figcaption class="card_title">Google Analytics</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-palette card_icon"></i>
+                    <figcaption class="card_title">Canva</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-camera-video card_icon"></i>
+                    <figcaption class="card_title">CapCut</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-search card_icon"></i>
+                    <figcaption class="card_title">SEMrush</figcaption>
+                </figure>
+
+
+                <figure class="card">
+                    <i class="bi bi-calendar-check card_icon"></i>
+                    <figcaption class="card_title">Hootsuite</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-bar-chart card_icon"></i>
+                    <figcaption class="card_title">Microsoft Clarity</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-globe card_icon"></i>
+                    <figcaption class="card_title">Google Search Console</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-speedometer2 card_icon"></i>
+                    <figcaption class="card_title">Ubersuggest</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">
+                <span id="skillsTitle" class="typing-text"></span>
+            </h2>
+            <div class="cards fade-in">
+                <figure class="card">
+                    <i class="bi bi-share card_icon"></i>
+                    <figcaption class="card_title">Social Media Management</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-brush card_icon"></i>
+                    <figcaption class="card_title">Basic Designing & Editing</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-bullseye card_icon"></i>
+                    <figcaption class="card_title">Meta & Google Ads</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-lightbulb card_icon"></i>
+                    <figcaption class="card_title">Content Strategy Development</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-pencil-square card_icon"></i>
+                    <figcaption class="card_title">Copywriting & Scripting</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-person-plus card_icon"></i>
+                    <figcaption class="card_title">Lead Generation</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-graph-up-arrow card_icon"></i>
+                    <figcaption class="card_title">Marketing Analytics & Reporting</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-gear card_icon"></i>
+                    <figcaption class="card_title">CRM Funnels & Automation</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-envelope card_icon"></i>
+                    <figcaption class="card_title">Email & WhatsApp Campaigns</figcaption>
+                </figure>
+                <figure class="card">
+                    <i class="bi bi-camera-reels card_icon"></i>
+                    <figcaption class="card_title">Video Scripting Skills</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+    <!-- Recommendations Section -->
+    <section id="Recommendations" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">
+                <span id="recommendationsTitle" class="typing-text"></span>
+            </h2>
+            <div class="recommendations-container">
+                <div class="recommendations-track" id="recommendationsTrack">
+                    <div class="recommendation-card">
+                        <img src="images/shubham.jpeg" alt="Shubham Bansal">
+                        <h4>Shubham Bansal</h4>
+                        <p class="title">Founder and CEO (also x CMO) - Ampify Marketing</p>
+                        <p class="feedback text-start">"I had the pleasure of working with Madhav while managing Counsel
+                            India as
+                            one of our clients, and I've seen him grow from a digital marketing intern to a capable
+                            executive. What stood out was his creative flair—especially his ability to crack relatable,
+                            on-brand memes that truly clicked with the audience. He played a key role in building
+                            engagement on social media and showed great curiosity around ads and performance marketing
+                            as well. Madhav is someone who's willing to learn, iterate, and show up with ideas. I'm
+                            excited to see where his journey goes from here. Wishing him all the best ahead!"</p>
+                    </div>
+                    <div class="recommendation-card">
+                        <img src="images/harshit.jpeg" alt="Harshit Sinha">
+                        <h4>Harshit Sinha</h4>
+                        <p class="title">Founder and CEO - UPSKILLAB</p>
+                        <p class="feedback text-start">"Working with Madhav has been an absolute game-changer for
+                            Upskillab. As a
+                            marketing consultant, his understanding of both ad strategy and organic social media is
+                            exceptional. From optimizing our paid campaigns to creating content that truly connects with
+                            our audience, Madhav brought a rare mix of creativity and performance-driven thinking. His
+                            ability to translate our brand vision into actionable marketing strategies helped us scale
+                            our digital presence, improve our lead quality, and most importantly — build a stronger
+                            community around Upskillab."</p>
+                    </div>
+                    <div class="recommendation-card">
+                        <img src="images/vishal.jpeg" alt="Vishal Joshi">
+                        <h4>Vishal Joshi</h4>
+                        <p class="title">CGO and Marketing Head - BOP Realty</p>
+                        <p class="feedback text-start ">"I always love to work with young talent filled with a lot of
+                            enthusiasm and
+                            hunger to learn more. I saw that in Madhav. 'Mai ye nahe kar sakta sir se Ok Sir and OK sir
+                            se ye karte hai ka safar' in a small journey. You have been on a journey blended with
+                            creative ideas, thought-through processes, and flawless implementation so far. A good,
+                            available, approachable and reliable resource when you want someone to take assignments."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Work Section
+    <section id="work" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">
+                <span id="workTitle" class="typing-text"></span>
+            </h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h3 class="service-title">Counsel India</h3>
+                        <p>Scaled reels from 1K to 35M+ views, managed ₹7-8L/month ad budget, generated 20K+ qualified leads for legal consultation services.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-success me-2">35M+ Views</span>
+                            <span class="badge bg-primary me-2">20K+ Leads</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <h3 class="service-title">BOP Realty</h3>
+                        <p>Revived dead social media presence, managed ₹10L/month ad budget for premium builders like Gaurs, Bhutani, Elan, Migsun, Godrej.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-warning me-2">300% Growth</span>
+                            <span class="badge bg-info me-2">₹10L Budget</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="bi bi-mortarboard"></i>
+                        </div>
+                        <h3 class="service-title">Upskillab</h3>
+                        <p>Built ed-tech startup from 0 to 1K followers in 2 months, generated 1,000+ leads through strategic content and ad campaigns.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-success me-2">1K+ Followers</span>
+                            <span class="badge bg-primary me-2">1K+ Leads</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+
+
+
+
+
+    <!-- Thoughts Section -->
+    <section id="thoughts" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">
+                <span id="thoughtsTitle" class="typing-text"></span>
+            </h2>
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="thought-card fade-in" data-bs-toggle="modal" data-bs-target="#thoughtModal1">
+                        <img src="images/1st.jpeg" alt="Content Strategy">
+                        <div class="thought-overlay">
+                            <h5 class="--text-muted">From Thousands to Millions</h5>
+                            <p>The content strategy shift that changed everything...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="thought-card fade-in" data-bs-toggle="modal" data-bs-target="#thoughtModal2">
+                        <img src="images/2nd.jpeg" alt="Brand Recall">
+                        <div class="thought-overlay">
+                            <h5>Awareness vs Recall</h5>
+                            <p>Why recall is the real currency in marketing...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="thought-card fade-in" data-bs-toggle="modal" data-bs-target="#thoughtModal3">
+                        <img src="images/3rd.jpeg" alt="Short Form Videos">
+                        <div class="thought-overlay">
+                            <h5>Short-Form Video Power</h5>
+                            <p>Why short videos dominate marketing today...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Madhav Vij. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/madhav-vij-3ab386165/" class="text-light me-3"><i
+                                class="bi bi-linkedin"></i></a>
+                        <a href="https://wa.me/917838663778" class="text-light me-3"><i class="bi bi-whatsapp"></i></a>
+                        <!-- <a href="#" class="text-light me-3"><i class="bi bi-twitter"></i></a> -->
+                        <a href="mailto:madhavvij2015@gmail.com" class="text-light"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Thought Modal 1 -->
+    <div class="modal fade" id="thoughtModal1" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">From Thousands to Millions: The Content Strategy Shift</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/1st.jpeg" alt="Content Strategy" class="img-fluid rounded mb-4"
+                        style="width: 100%; height: 250px; object-fit: cover;">
+                    <div class="thought-content">
+                        <p class="lead mb-3">This one shift in my content strategy took me from thousands of views to
+                            millions.</p>
+                        <p>I was a fresher.<br>New to the game, no experience—just passion.</p>
+                        <p>While working with an ed-tech brand, I was handed the responsibility of managing their social
+                            media.</p>
+                        <p>For the first month, nothing worked.<br>Barely any views. No engagement.<br>I was anxious and
+                            second-guessing everything I posted.</p>
+                        <p>But then I noticed something strange—<br>The posts that performed well were the ones I didn't
+                            like.<br>Too simple, too fun, not "polished" enough.<br>I almost didn't post them.</p>
+                        <p class="highlight">👉 Marketing is a constant battle between what you want to show vs. what
+                            your audience wants to see.</p>
+                        <p>So I asked myself:<br>Why do people open Instagram first thing in the morning?<br>To buy a
+                            course? Sign up for a service?<br>No—they open it to scroll, relax, and be entertained.</p>
+                        <p class="quote">"Content should grab attention, without looking like a pitch."</p>
+                        <p>I started blending value with relatability. Most importantly, I started asking
+                            myself:<br>"Would I watch this if it showed up in my feed?"<br>If the answer wasn't a clear
+                            YES, I skipped it.</p>
+                        <p class="result">Result?<br>2 months later, our content crossed millions of views organically.
+                        </p>
+                        <p class="conclusion">🔁 Marketing isn't just about selling. And making content is not only
+                            about getting views, it is making something that develops a relationship with the audience.
+                        </p>
+                    </div>
+                    <div class="text-center mt-4">
+                        <span class="badge bg-primary">Madhav's Insights</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thought Modal 2 -->
+    <div class="modal fade" id="thoughtModal2" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Awareness vs Recall: The Real Marketing Currency</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/2nd.jpeg" alt="Brand Recall" class="img-fluid rounded mb-4"
+                        style="width: 100%; height: 250px; object-fit: cover;">
+                    <div class="thought-content">
+                        <p class="lead mb-3">AWARENESS = VANITY.<br>RECALL = CURRENCY.</p>
+                        <p>10,000 people who saw your ad means nothing, but those 10 people who recall your brand when
+                            they think of a product or service mean everything.</p>
+                        <p>Awareness is noise ("I saw you").<br>Recall is profit ("I REMEMBERED you when I needed to
+                            buy").</p>
+                        <div class="examples mb-3">
+                            <p>When you need to order online, you immediately think of <strong>Zomato</strong><br>
+                                When you want to stick something, you immediately think of <strong>Fevicol</strong><br>
+                                When you think of chocolate, you immediately think of <strong>Cadbury</strong></p>
+                        </div>
+                        <p>Ask yourself, did a single ad or a single viral reel made you trust these brands? Or was it
+                            the trust and connection they have been building over the years?</p>
+                        <ul class="brand-points">
+                            <li>Brands chasing just ROI often ignore recall.</li>
+                            <li>They want leads, not loyalty.</li>
+                            <li>Sales, not storytelling.</li>
+                        </ul>
+                        <p class="warning">But if your audience doesn't remember you, they won't choose you.</p>
+                        <ul>
+                            <li>No matter how many ads you run.</li>
+                            <li>You stay stuck in a loop of discounts, offers, and paid reach.</li>
+                            <li>Short-term wins. No long-term brand</li>
+                        </ul>
+                    </div>
+                    <div class="text-center mt-4">
+                        <span class="badge bg-primary">Madhav's Insights</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thought Modal 3 -->
+    <div class="modal fade" id="thoughtModal3" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Why Short-Form Videos Dominate Marketing</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/3rd.jpeg" alt="Short Form Videos" class="img-fluid rounded mb-4"
+                        style="width: 100%; height: 250px; object-fit: cover;">
+                    <div class="thought-content">
+                        <p class="lead mb-3">Why short-form videos perform best in marketing — and what it taught me.
+                        </p>
+                        <p>When I started creating video content, I believed longer videos gave me more space to
+                            explain, build trust, and provide value. I'd spend hours on 1–2 minute videos, hoping people
+                            would watch them till the end.</p>
+                        <p class="emphasis">They didn't.</p>
+                        <p>Even the best-performing videos saw drop-offs in the first few seconds. That's when I started
+                            questioning my approach.</p>
+                        <p>Then I came across a report by SEMrush that said <strong>43% of marketers believe short-form
+                                videos perform best</strong>.</p>
+                        <p>That number made sense.</p>
+                        <p>The way people consume content has changed. With formats like Reels, Shorts, and TikToks
+                            dominating every platform, attention spans have dropped drastically. If your video doesn't
+                            click with the viewer in the first three seconds, it's gone.</p>
+                        <p>For a while, this shift felt frustrating. But eventually, I started seeing it as an
+                            opportunity.</p>
+                        <p class="conclusion">Short-form videos push you to be sharper. To say more with less. To grab
+                            attention instantly. And they give you room to experiment</p>
+                    </div>
+                    <div class="text-center mt-4">
+                        <span class="badge bg-primary">Madhav's Insights</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reel Modal -->
+    <div class="modal fade" id="reelModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reelModalTitle">Viral Reel</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="reelModalImage" src="" alt="Reel" class="img-fluid rounded">
+                    <div class="mt-3">
+                        <p id="reelModalDescription" class="text-muted"></p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <span class="badge bg-primary" id="reelModalViews"></span>
+                            <span class="badge bg-success">Viral Content</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Typing Animation
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing animations
+        const typingTexts = [
+            { element: 'typingText', text: 'Crafting viral campaigns that drive real business results' },
+            { element: 'creativesTitle', text: 'Creative Portfolio' },
+            { element: 'experienceTitle', text: 'Professional Experience' },
+            { element: 'reelsTitle', text: 'Viral Reels Gallery' },
+            { element: 'workTitle', text: 'Featured Work' },
+            { element: 'servicesTitle', text: 'My Services' },
+            { element: 'aboutTitle', text: 'About Me' },
+            { element: 'toolsTitle', text: '🧰 Tools I Use' },
+            { element: 'skillsTitle', text: '🧠 My Skills' },
+            { element: 'recommendationsTitle', text: 'Client Recommendations' },
+            { element: 'servicesTitle', text: 'My Services' },
+            { element: 'thoughtsTitle', text: 'My Thoughts & Sayings' },
+            { element: 'contactTitle', text: "Let's Work Together" },
+            { element: 'heroQuoteTyping', text: 'you knows you can’t judge a book by its cover… but you can definitely judge a brand by its marketing. Because what your brand shows is just as important as what it sells.' } // New quote
+        ];
+
+        // Counter Animation
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+
+            function updateCounter() {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.floor(start).toLocaleString();
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target.toLocaleString();
+                }
+            }
+            updateCounter();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('scrollIndicator').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // Trigger typing animation
+                    const typingElement = entry.target.querySelector('.typing-text');
+                    if (typingElement && !typingElement.classList.contains('typed')) {
+                        const textData = typingTexts.find(t => t.element === typingElement.id);
+                        if (textData) {
+                            typeWriter(typingElement, textData.text, 30);
+                            typingElement.classList.add('typed');
+                        }
+                    }
+
+                    // Trigger counter animation
+                    const counterElement = entry.target.querySelector('[data-count]');
+                    if (counterElement && !counterElement.classList.contains('counted')) {
+                        const target = parseInt(counterElement.getAttribute('data-count'));
+                        animateCounter(counterElement, target);
+                        counterElement.classList.add('counted');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for your message! I\'ll get back to you soon.');
+            this.reset();
+        });
+
+        // Creative card deck scroll with mouse wheel
+        const creativeDeck = document.querySelector('.creative-deck');
+        creativeDeck.addEventListener('wheel', (e) => {
+            if (e.deltaY !== 0) {
+                e.preventDefault();
+                creativeDeck.scrollLeft += e.deltaY;
+            }
+        });
+
+        // Reel Modal Data
+        const reelData = {
+            reel1: {
+                title: 'Mental Health Awareness',
+                image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/reel1-oVTMsRpbPn04L0ypbt8o9llbTkP707.jpeg',
+                description: 'Going back to my best friend after every minor mental health inconvenience',
+                views: '4.1M Views'
+            },
+            reel2: {
+                title: 'Emotional Expression',
+                image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/reel2-fYdMvy8LIisHCNfHsZ9olPbfVhhMcA.jpeg',
+                description: 'How it feels when you express your emotions in front of an emotionally unavailable person',
+                views: '304M Views'
+            },
+            reel3: {
+                title: 'Investment Strategy',
+                image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/reel3-fDpR6rqD7oGoAcko4vh04SQZ4Jfgt4.jpeg',
+                description: 'Starting prices for investment? Own your restaurant space with assured return of 12%',
+                views: '223K Views'
+            },
+            reel4: {
+                title: 'Motivational Content',
+                image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/reel4-kJbtQGxDsamPWvRG16o3DV2XwOveCK.jpeg',
+                description: 'This is how the Turtle won the race according to Mercedes',
+                views: '428K Views'
+            }
+        };
+
+        // Reel Modal Handler
+        document.querySelectorAll('[data-reel]').forEach(item => {
+            item.addEventListener('click', function () {
+                const reelId = this.getAttribute('data-reel');
+                const reel = reelData[reelId];
+
+                if (reel) {
+                    document.getElementById('reelModalTitle').textContent = reel.title;
+                    document.getElementById('reelModalImage').src = reel.image;
+                    document.getElementById('reelModalDescription').textContent = reel.description;
+                    document.getElementById('reelModalViews').textContent = reel.views;
+                }
+            });
+        });
+
+        // Thoughts Modal Data
+        const thoughtsData = {
+            thought1: {
+                title: 'From Thousands to Millions: The Content Strategy Shift',
+                image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop',
+                text: `This one shift in my content strategy took me from thousands of views to millions.
+
+I was a fresher.
+New to the game, no experience—just passion.
+
+While working with an ed-tech brand, I was handed the responsibility of managing their social media.
+
+For the first month, nothing worked.
+Barely any views. No engagement.
+I was anxious and second-guessing everything I posted.
+
+But then I noticed something strange—
+The posts that performed well were the ones I didn't like.
+Too simple, too fun, not "polished" enough.
+I almost didn't post them.
+
+That's when it hit me:
+👉 Marketing is a constant battle between what you want to show vs. what your audience wants to see.
+
+So I asked myself:
+Why do people open Instagram first thing in the morning?
+To buy a course? Sign up for a service?
+No—they open it to scroll, relax, and be entertained.
+
+That's when I made the shift:
+"Content should grab attention, without looking like a pitch."
+I started blending value with relatability. Most importantly, I started asking myself:
+"Would I watch this if it showed up in my feed?"
+If the answer wasn't a clear YES, I skipped it.
+
+Result?
+2 months later, our content crossed millions of views organically.
+
+🔁 Marketing isn't just about selling. And making content is not only about getting views, it is making something that develops a relationship with the audience.`
+            },
+            thought2: {
+                title: 'Awareness vs Recall: The Real Marketing Currency',
+                image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
+                text: `AWARENESS = VANITY.
+RECALL = CURRENCY.
+
+10,000 people who saw your ad means nothing, but those 10 people who recall your brand when they think of a product or service mean everything.
+
+Awareness is noise ("I saw you").
+Recall is profit ("I REMEMBERED you when I needed to buy").
+
+When you need to order online, you immediately think of Zomato
+When you want to stick something, you immediately think of Fevicol
+When you think of chocolate, you immediately think of Cadbury
+
+Ask yourself, did a single ad or a single viral reel made you trust these brands? Or was it the trust and connection they have been building over the years?
+
+- Brands chasing just ROI often ignore recall.
+- They want leads, not loyalty.
+- Sales, not storytelling.
+
+But if your audience doesn't remember you, they won't choose you.
+- No matter how many ads you run.
+- You stay stuck in a loop of discounts, offers, and paid reach.
+- Short-term wins. No long-term brand`
+            },
+            thought3: {
+                title: 'Why Short-Form Videos Dominate Marketing',
+                image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop',
+                text: `Why short-form videos perform best in marketing — and what it taught me.
+
+When I started creating video content, I believed longer videos gave me more space to explain, build trust, and provide value. I'd spend hours on 1–2 minute videos, hoping people would watch them till the end.
+
+They didn't.
+
+Even the best-performing videos saw drop-offs in the first few seconds. That's when I started questioning my approach.
+
+Then I came across a report by SEMrush that said 43% of marketers believe short-form videos perform best.
+
+That number made sense.
+
+The way people consume content has changed. With formats like Reels, Shorts, and TikToks dominating every platform, attention spans have dropped drastically. If your video doesn't click with the viewer in the first three seconds, it's gone.
+
+For a while, this shift felt frustrating. But eventually, I started seeing it as an opportunity.
+
+Short-form videos push you to be sharper. To say more with less. To grab attention instantly. And they give you room to experiment`
+            }
+        };
+
+
+
+        // Initialize first typing animation
+        window.addEventListener('load', () => {
+            const firstTyping = document.getElementById('typingText');
+            if (firstTyping) {
+                typeWriter(firstTyping, 'Crafting viral campaigns that drive real business results', 30);
+                firstTyping.classList.add('typed');
+            }
+            // Initialize the new hero quote typing animation
+            const heroQuoteTyping = document.getElementById('heroQuoteTyping');
+            if (heroQuoteTyping) {
+                const textData = typingTexts.find(t => t.element === 'heroQuoteTyping');
+                if (textData) {
+                    typeWriter(heroQuoteTyping, textData.text, 30);
+                    heroQuoteTyping.classList.add('typed');
+                }
+            }
+        });
+
+        // Add floating animation delay
+        document.querySelectorAll('.floating-element').forEach((element, index) => {
+            element.style.animationDelay = `${index * 0.5}s`;
+            element.style.animationDuration = `${6 + index}s`;
+        });
+    </script>
+</body>
+
+</html>
